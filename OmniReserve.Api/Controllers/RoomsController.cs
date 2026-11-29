@@ -1,12 +1,11 @@
 using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using OmniReserve.Application.Rooms.Commands.CreateRoom;
-using OmniReserve.Application.Rooms.Queries.GetRoomById;
 using OmniReserve.Application.Rooms.Queries.GetAllRooms;
+using OmniReserve.Application.Rooms.Queries.GetRoomById;
 
-namespace OmniReserve.API.Controllers;
+namespace OmniReserve.Api.Controllers;
 
 [EnableRateLimiting("GlobalLimit")]
 [ApiController]
@@ -21,6 +20,9 @@ public class RoomsController : ControllerBase
     }
 
     [HttpPost]
+    [ProducesResponseType(typeof(Guid), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> CreateRoom([FromBody] CreateRoomCommand command)
     {
         var roomId = await _sender.Send(command);
@@ -28,6 +30,9 @@ public class RoomsController : ControllerBase
     }
 
     [HttpGet("{id}")]
+    [ProducesResponseType(typeof(RoomResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> GetRoom(Guid id)
     {
         var query = new GetRoomByIdQuery(id);
@@ -42,6 +47,8 @@ public class RoomsController : ControllerBase
     }
 
     [HttpGet]
+    [ProducesResponseType(typeof(List<RoomResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> GetAllRooms()
     {
         var query = new GetAllRoomsQuery();
