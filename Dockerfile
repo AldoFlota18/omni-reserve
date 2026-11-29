@@ -5,6 +5,9 @@ EXPOSE 8080
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY ["OmniReserve.Api/OmniReserve.Api.csproj", "OmniReserve.Api/"]
+COPY ["OmniReserve.Application/OmniReserve.Application.csproj", "OmniReserve.Application/"]
+COPY ["OmniReserve.Domain/OmniReserve.Domain.csproj", "OmniReserve.Domain/"]
+COPY ["OmniReserve.Infrastructure/OmniReserve.Infrastructure.csproj", "OmniReserve.Infrastructure/"]
 RUN dotnet restore "OmniReserve.Api/OmniReserve.Api.csproj"
 COPY . .
 WORKDIR "/src/OmniReserve.Api"
