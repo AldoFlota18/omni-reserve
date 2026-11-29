@@ -38,4 +38,34 @@ public class CreateReservationCommandHandlerTests
         Assert.NotEqual(Guid.Empty, result);
         await reservationRepoMock.Received(1).AddAsync(Arg.Any<Reservation>());
     }
+
+    [Fact]
+    public async Task Handle_WhenRoomIsNotAvailable_ThrowsException()
+    {
+        var reservationRepoMock = Substitute.For<IReservationRepository>();
+        var roomRepoMock = Substitute.For<IRoomRepository>();
+
+        var room = new Room("101", RoomType.Single, 100m);
+
+        roomRepoMock
+            .GetByIdAsync(Arg.Any<Guid>())
+            .Returns(room);
+
+        reservationRepoMock
+            .IsRoomAvailableAsync(Arg.Any<Guid>(), Arg.Any<DateTime>(), Arg.Any<DateTime>())
+            .Returns(false);
+
+        var handler = new CreateReservationCommandHandler(reservationRepoMock, roomRepoMock);
+
+        var command = new CreateReservationCommand(
+            Guid.NewGuid(),
+            room.Id,
+            DateTime.UtcNow.AddDays(1),
+            DateTime.UtcNow.AddDays(3));
+
+        var act = () => handler.Handle(command, CancellationToken.None);
+
+        await Assert.ThrowsAsync<Exception>(act);
+        await reservationRepoMock.Received(1).AddAsync(Arg.Any<Reservation>());
+    }
 }
