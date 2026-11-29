@@ -9,9 +9,10 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using OmniReserve.Api.Middlewares;
+using OmniReserve.API.Middlewares;
 using OmniReserve.Application;
 using OmniReserve.Application.Common.Behaviors;
+using OmniReserve.Application.Rooms.Commands.CreateRoom;
 using OmniReserve.Infrastructure;
 using OmniReserve.Infrastructure.Persistence;
 using OmniReserve.Infrastructure.Security;
@@ -65,11 +66,11 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddMediatR(cfg =>
 {
-    cfg.RegisterServicesFromAssembly(typeof(AssemblyReferenceMarker).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(CreateRoomCommand).Assembly);
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 });
 
-builder.Services.AddValidatorsFromAssembly(typeof(AssemblyReferenceMarker).Assembly);
+builder.Services.AddValidatorsFromAssembly(typeof(CreateRoomCommand).Assembly);
 
 var jwtSection = builder.Configuration.GetSection("JwtSettings");
 var jwtSettings = jwtSection.Get<JwtSettings>() ?? new JwtSettings();
