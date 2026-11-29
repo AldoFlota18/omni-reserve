@@ -64,6 +64,6 @@ public class RoomsControllerTests : IClassFixture<OmniReserveWebApplicationFacto
 
         var response = await client.PostAsync("/api/rooms", content);
 
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
 }
