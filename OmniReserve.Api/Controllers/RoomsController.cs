@@ -24,7 +24,7 @@ public class RoomsController : ControllerBase
     public async Task<IActionResult> CreateRoom([FromBody] CreateRoomCommand command)
     {
         var roomId = await _sender.Send(command);
-        return Ok(roomId);
+        return CreatedAtAction(nameof(GetRoom), new { id = roomId }, roomId);
     }
 
     [HttpGet("{id}")]
@@ -32,7 +32,7 @@ public class RoomsController : ControllerBase
     {
         var query = new GetRoomByIdQuery(id);
         var result = await _sender.Send(query);
-        
+
         if (result is null)
         {
             return NotFound();
