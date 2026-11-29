@@ -33,7 +33,7 @@ public class OmniReserveWebApplicationFactory : WebApplicationFactory<Program>
 
             services.AddDbContext<ApplicationDbContext>(options =>
             {
-                options.UseInMemoryDatabaseInvalid(dbName);
+                options.UseInMemoryDatabase(dbName);
             });
         });
     }
