@@ -66,6 +66,6 @@ public class CreateReservationCommandHandlerTests
         var act = () => handler.Handle(command, CancellationToken.None);
 
         await Assert.ThrowsAsync<Exception>(act);
-        await reservationRepoMock.Received(1).AddAsync(Arg.Any<Reservation>());
+        await reservationRepoMock.DidNotReceive().AddAsync(Arg.Any<Reservation>());
     }
 }
