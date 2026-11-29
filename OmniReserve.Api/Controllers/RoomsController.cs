@@ -5,7 +5,7 @@ using OmniReserve.Application.Rooms.Commands.CreateRoom;
 using OmniReserve.Application.Rooms.Queries.GetAllRooms;
 using OmniReserve.Application.Rooms.Queries.GetRoomById;
 
-namespace OmniReserve.API.Controllers;
+namespace OmniReserve.Api.Controllers;
 
 [EnableRateLimiting("GlobalLimit")]
 [ApiController]
