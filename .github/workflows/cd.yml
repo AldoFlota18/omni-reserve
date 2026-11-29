@@ -27,5 +27,7 @@ jobs:
       - name: Construir y Subir
         uses: docker/build-push-action@v5
         with:
+          context: .
+          file: Dockerfile
           push: true
-          tags: ghcr.io/AldoFlota18/omnireserve-api:latest
+          tags: ghcr.io/aldoflota18/omnireserve-api:latest
